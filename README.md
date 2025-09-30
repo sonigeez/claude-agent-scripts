@@ -1,0 +1,122 @@
+# Claude Agent SDK - AI-Powered Git Tools
+
+AI-powered scripts for git workflow automation using the Claude Agent SDK.
+
+## 🚀 Quick Start
+
+### Installation
+
+```bash
+bun install
+```
+
+### Global Setup (Recommended)
+
+Make scripts accessible from anywhere in your system:
+
+```bash
+./scripts/setup-global-access.sh
+```
+
+Then restart your terminal or run `source ~/.zshrc`
+
+## 📦 Available Scripts
+
+### 1. AI Commit Message Generator
+Generate professional commit messages for staged changes from any git repository.
+
+```bash
+# After global setup
+ai-commit /path/to/repo --style conventional --commit
+
+# Or directly
+bun scripts/generate-commit-message.ts /path/to/repo
+```
+
+**Supported Styles:**
+- `conventional` - feat(scope): description
+- `semantic` - Clear descriptive messages
+- `detailed` - Full message with body
+- `simple` - Concise one-liners
+
+[Full Documentation →](docs/COMMIT_MESSAGE_README.md)
+
+### 2. Changelog Generator
+Generate professional changelogs between any two commits from any repository.
+
+```bash
+# After global setup
+changelog /path/to/repo HEAD~10 HEAD --output CHANGELOG.md
+
+# Or directly
+bun scripts/generate-changelog.ts /path/to/repo v1.0.0 v2.0.0
+```
+
+[Full Documentation →](docs/CHANGELOG_GENERATOR_README.md)
+
+## 🎯 Key Features
+
+- ✅ **Any Repository** - Works with any git repo on your system
+- ✅ **Context-Aware** - Reads full files for better understanding
+- ✅ **Multiple Styles** - Conventional commits, semantic, detailed, simple
+- ✅ **Auto-Commit** - Optionally commit with generated messages
+- ✅ **Global Access** - Use from anywhere after setup
+- ✅ **Cost Tracking** - Shows token usage and costs
+
+## 📖 Documentation
+
+- [Global Setup Guide](docs/GLOBAL_SETUP.md) - Make scripts accessible everywhere
+- [Commit Message Generator](docs/COMMIT_MESSAGE_README.md) - Full documentation
+- [Changelog Generator](docs/CHANGELOG_GENERATOR_README.md) - Full documentation
+- [Quick Reference](docs/QUICK_REFERENCE.md) - Command cheat sheet
+
+## 💡 Examples
+
+```bash
+# Generate commit message for current project
+cd ~/work/my-app
+git add .
+ai-commit . --commit
+
+# Generate changelog for any project
+changelog ~/work/api v1.0.0 HEAD --output CHANGELOG.md
+
+# Use with different repositories
+ai-commit ~/personal/blog --style simple
+changelog ~/work/frontend HEAD~20 HEAD
+```
+
+## 🛠️ Development
+
+```bash
+# Run the base script
+bun run index.ts
+
+# Test commit message generator
+bun scripts/generate-commit-message.ts . --help
+
+# Test changelog generator
+bun scripts/generate-changelog.ts . HEAD~5 HEAD
+```
+
+## 📋 Requirements
+
+- [Bun](https://bun.sh) - JavaScript runtime
+- Anthropic API key - Set as `ANTHROPIC_API_KEY` environment variable
+- Git repositories to analyze
+
+## 🔑 API Key Setup
+
+```bash
+export ANTHROPIC_API_KEY="your-api-key-here"
+```
+
+Add to your `~/.zshrc` or `~/.bashrc` to make it permanent.
+
+## 📄 License
+
+MIT
+
+---
+
+Built with [Claude Agent SDK](https://docs.anthropic.com/en/docs/claude-code/agent-sdk) 🤖
