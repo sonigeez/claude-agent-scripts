@@ -19,6 +19,7 @@ echo ""
 echo "🔧 Making scripts executable..."
 chmod +x "$SCRIPT_DIR/generate-changelog.ts"
 chmod +x "$SCRIPT_DIR/generate-commit-message.ts"
+chmod +x "$SCRIPT_DIR/find-bug-introduction.ts"
 echo "✅ Scripts are now executable"
 echo ""
 
@@ -51,9 +52,13 @@ alias git-changelog='bun \"\$CLAUDE_AGENT_SDK_PATH/scripts/generate-changelog.ts
 # Generate commit message for staged changes
 alias git-ai-commit='bun \"\$CLAUDE_AGENT_SDK_PATH/scripts/generate-commit-message.ts\"'
 
+# Find when bug was introduced
+alias git-find-bug='bun \"\$CLAUDE_AGENT_SDK_PATH/scripts/find-bug-introduction.ts\"'
+
 # Quick aliases
 alias changelog='git-changelog'
 alias ai-commit='git-ai-commit'
+alias find-bug='git-find-bug'
 "
 
 # Check if aliases already exist
@@ -85,16 +90,20 @@ echo "Available commands (after restarting your shell):"
 echo ""
 echo "  📝 git-ai-commit <repo>          - Generate commit message"
 echo "  📋 git-changelog <repo> <from> <to> - Generate changelog"
+echo "  🔍 git-find-bug <repo> <bug-desc> - Find bug introduction"
 echo ""
 echo "Short aliases:"
 echo "  ai-commit    = git-ai-commit"
 echo "  changelog    = git-changelog"
+echo "  find-bug     = git-find-bug"
 echo ""
 echo "Examples:"
 echo "  ai-commit . --commit"
 echo "  ai-commit ~/work/project --style conventional"
 echo "  changelog . HEAD~10 HEAD"
 echo "  changelog ~/work/app v1.0.0 v2.0.0 --output CHANGELOG.md"
+echo "  find-bug . \"Login fails\" --good v1.0.0"
+echo "  find-bug ~/work/api \"Memory leak\" --test \"bun test\" --auto"
 echo ""
 echo "🔄 To use the commands now, run:"
 echo "   source $SHELL_RC"

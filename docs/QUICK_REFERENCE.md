@@ -66,6 +66,38 @@ changelog ~/work/frontend main develop
 changelog . abc123 def456
 ```
 
+## 🔍 Bug Introduction Finder
+
+### Basic Usage
+```bash
+find-bug . "Login fails with 401"                   # Current directory
+find-bug /path/to/repo "Memory leak in processor"  # Any repository
+find-bug ~/work/api "API returns null"             # Specific repo
+```
+
+### With Options
+```bash
+find-bug . "Bug description" --good v1.0.0          # Specify good commit
+find-bug . "Bug description" --bad HEAD             # Specify bad commit
+find-bug . "Bug description" --good HEAD~20 --bad HEAD  # Specific range
+find-bug . "Tests failing" --test "bun test" --auto    # Automated bisect
+```
+
+### Common Patterns
+```bash
+# Recent bug
+find-bug . "Feature X broken"
+
+# With known good version
+find-bug ~/work/app "UI not rendering" --good v2.0.0
+
+# Automated with test
+find-bug . "Login fails" --test "bun test auth.test.ts" --auto
+
+# Specific commit range
+find-bug ~/work/api "Memory leak" --good abc123 --bad def456
+```
+
 ## 🎯 Real-World Examples
 
 ### Daily Workflow
@@ -101,16 +133,31 @@ changelog . v1.0.0 HEAD --output RELEASE_NOTES.md
 gh release create v2.0.0 -F RELEASE_NOTES.md
 ```
 
+### Debugging Workflow
+```bash
+# Bug appeared after recent changes
+cd ~/work/api
+find-bug . "Login returns 401" --good HEAD~10
+
+# Production bug investigation
+find-bug ~/work/app "Memory leak on /api/users" --good production --bad main
+
+# With automated test
+find-bug . "Tests failing" --test "bun test user.test.ts" --auto --good v1.0.0
+```
+
 ## 🔧 Troubleshooting
 
 ```bash
 # Check if commands are installed
 which ai-commit
 which changelog
+which find-bug
 
 # View help
 ai-commit --help
 changelog --help
+find-bug --help
 
 # Check environment
 echo $CLAUDE_AGENT_SDK_PATH
@@ -161,6 +208,7 @@ done
 
 - **Commit Messages**: ~$0.01-0.03 per generation
 - **Changelogs**: ~$0.02-0.05 per generation
+- **Bug Finder**: ~$0.03-0.15 per analysis (depends on commit range)
 - Average tokens: 1000-3000 input, 50-200 output
 
 ## 🔗 Full Documentation
@@ -168,8 +216,9 @@ done
 - [Global Setup Guide](GLOBAL_SETUP.md)
 - [Commit Message Generator](COMMIT_MESSAGE_README.md)
 - [Changelog Generator](CHANGELOG_GENERATOR_README.md)
+- [Bug Introduction Finder](FIND_BUG_INTRODUCTION_README.md)
 - [Main README](../README.md)
 
 ---
 
-**Need help?** Run `ai-commit --help` or `changelog --help`
+**Need help?** Run `ai-commit --help`, `changelog --help`, or `find-bug --help`

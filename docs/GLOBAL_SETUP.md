@@ -42,6 +42,17 @@ changelog ~/work/app abc123 def456
 git-changelog ~/projects/api HEAD~5 HEAD
 ```
 
+### Bug Introduction Finder
+```bash
+# From any directory, any repository
+find-bug . "Login fails with 401"
+find-bug /path/to/repo "Memory leak in processor" --good v1.0.0
+find-bug ~/work/api "Tests failing" --test "bun test" --auto
+
+# Full command name also works
+git-find-bug ~/projects/backend "API returns null" --good HEAD~20
+```
+
 ## 🎯 Real-World Usage Examples
 
 ### Generate commit message for current project
@@ -70,6 +81,16 @@ changelog ~/work/api v1.0.0 HEAD
 changelog ~/work/frontend v2.0.0 HEAD
 ```
 
+### Debug production issues
+```bash
+# Find when bug was introduced
+find-bug ~/work/api "Memory leak on /api/users" --good production --bad main
+
+# Automated bisect with test
+cd ~/work/frontend
+find-bug . "UI not rendering" --test "bun test ui.test.ts" --auto --good v2.0.0
+```
+
 ## 🛠️ Manual Setup Options
 
 If you prefer manual setup or the automated script doesn't work for your shell:
@@ -84,10 +105,12 @@ export CLAUDE_AGENT_SDK_PATH="/Users/bharatsoni/claude-agent-sdk"
 
 alias git-ai-commit='bun "$CLAUDE_AGENT_SDK_PATH/scripts/generate-commit-message.ts"'
 alias git-changelog='bun "$CLAUDE_AGENT_SDK_PATH/scripts/generate-changelog.ts"'
+alias git-find-bug='bun "$CLAUDE_AGENT_SDK_PATH/scripts/find-bug-introduction.ts"'
 
 # Short aliases
 alias ai-commit='git-ai-commit'
 alias changelog='git-changelog'
+alias find-bug='git-find-bug'
 ```
 
 Then reload your shell:
@@ -112,9 +135,16 @@ sudo tee /usr/local/bin/git-changelog << 'EOF'
 bun /Users/bharatsoni/claude-agent-sdk/scripts/generate-changelog.ts "$@"
 EOF
 
+# Create wrapper for bug finder
+sudo tee /usr/local/bin/git-find-bug << 'EOF'
+#!/bin/bash
+bun /Users/bharatsoni/claude-agent-sdk/scripts/find-bug-introduction.ts "$@"
+EOF
+
 # Make them executable
 sudo chmod +x /usr/local/bin/git-ai-commit
 sudo chmod +x /usr/local/bin/git-changelog
+sudo chmod +x /usr/local/bin/git-find-bug
 ```
 
 ### Option 3: Symlinks
@@ -125,6 +155,7 @@ Create symlinks in your PATH:
 cd /usr/local/bin
 sudo ln -s /Users/bharatsoni/claude-agent-sdk/scripts/generate-commit-message.ts git-ai-commit
 sudo ln -s /Users/bharatsoni/claude-agent-sdk/scripts/generate-changelog.ts git-changelog
+sudo ln -s /Users/bharatsoni/claude-agent-sdk/scripts/find-bug-introduction.ts git-find-bug
 ```
 
 ### Option 4: Git Aliases

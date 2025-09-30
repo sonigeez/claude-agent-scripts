@@ -54,6 +54,25 @@ bun scripts/generate-changelog.ts /path/to/repo v1.0.0 v2.0.0
 
 [Full Documentation →](docs/CHANGELOG_GENERATOR_README.md)
 
+### 3. Bug Introduction Finder
+Find when and how bugs were introduced using AI-powered git bisect analysis.
+
+```bash
+# After global setup
+find-bug /path/to/repo "Login fails with 401 error" --good v1.0.0
+
+# Or directly
+bun scripts/find-bug-introduction.ts /path/to/repo "Memory leak in processor" --good HEAD~20
+```
+
+**Features:**
+- AI-powered commit analysis
+- Manual or automated git bisect
+- Root cause explanation
+- Fix recommendations
+
+[Full Documentation →](docs/FIND_BUG_INTRODUCTION_README.md)
+
 ## 🎯 Key Features
 
 - ✅ **Any Repository** - Works with any git repo on your system
@@ -68,6 +87,7 @@ bun scripts/generate-changelog.ts /path/to/repo v1.0.0 v2.0.0
 - [Global Setup Guide](docs/GLOBAL_SETUP.md) - Make scripts accessible everywhere
 - [Commit Message Generator](docs/COMMIT_MESSAGE_README.md) - Full documentation
 - [Changelog Generator](docs/CHANGELOG_GENERATOR_README.md) - Full documentation
+- [Bug Introduction Finder](docs/FIND_BUG_INTRODUCTION_README.md) - Full documentation
 - [Quick Reference](docs/QUICK_REFERENCE.md) - Command cheat sheet
 
 ## 💡 Examples
@@ -81,9 +101,13 @@ ai-commit . --commit
 # Generate changelog for any project
 changelog ~/work/api v1.0.0 HEAD --output CHANGELOG.md
 
+# Find when a bug was introduced
+find-bug ~/work/api "Memory leak in processor" --good v1.0.0 --bad HEAD
+
 # Use with different repositories
 ai-commit ~/personal/blog --style simple
 changelog ~/work/frontend HEAD~20 HEAD
+find-bug . "Login fails" --test "bun test auth.test.ts" --auto
 ```
 
 ## 🛠️ Development
