@@ -21,6 +21,7 @@ chmod +x "$SCRIPT_DIR/generate-changelog.ts"
 chmod +x "$SCRIPT_DIR/generate-commit-message.ts"
 chmod +x "$SCRIPT_DIR/find-bug-introduction.ts"
 chmod +x "$SCRIPT_DIR/code-review.ts"
+chmod +x "$SCRIPT_DIR/release-notes.ts"
 echo "✅ Scripts are now executable"
 echo ""
 
@@ -59,11 +60,15 @@ alias git-find-bug='bun \"\$CLAUDE_AGENT_SDK_PATH/scripts/find-bug-introduction.
 # AI-powered code review
 alias git-code-review='bun \"\$CLAUDE_AGENT_SDK_PATH/scripts/code-review.ts\"'
 
+# Generate user-facing release notes
+alias git-release-notes='bun \"\$CLAUDE_AGENT_SDK_PATH/scripts/release-notes.ts\"'
+
 # Quick aliases
 alias changelog='git-changelog'
 alias ai-commit='git-ai-commit'
 alias find-bug='git-find-bug'
 alias code-review='git-code-review'
+alias release-notes='git-release-notes'
 "
 
 # Check if aliases already exist
@@ -97,12 +102,14 @@ echo "  📝 git-ai-commit <repo>          - Generate commit message"
 echo "  📋 git-changelog <repo> <from> <to> - Generate changelog"
 echo "  🔍 git-find-bug <repo> <bug-desc> - Find bug introduction"
 echo "  🔎 git-code-review <repo> <target> - AI code review"
+echo "  📄 git-release-notes <repo> <from> <to> - Generate release notes"
 echo ""
 echo "Short aliases:"
-echo "  ai-commit    = git-ai-commit"
-echo "  changelog    = git-changelog"
-echo "  find-bug     = git-find-bug"
-echo "  code-review  = git-code-review"
+echo "  ai-commit      = git-ai-commit"
+echo "  changelog      = git-changelog"
+echo "  find-bug       = git-find-bug"
+echo "  code-review    = git-code-review"
+echo "  release-notes  = git-release-notes"
 echo ""
 echo "Examples:"
 echo "  ai-commit . --commit"
@@ -113,6 +120,8 @@ echo "  find-bug . \"Login fails\" --good v1.0.0"
 echo "  find-bug ~/work/api \"Memory leak\" --test \"bun test\" --auto"
 echo "  code-review . staged --focus security"
 echo "  code-review ~/work/app HEAD~5..HEAD --severity critical"
+echo "  release-notes . v1.0.0 v2.0.0 --style marketing"
+echo "  release-notes ~/work/api v1.0.0 HEAD --output RELEASE_NOTES.md"
 echo ""
 echo "🔄 To use the commands now, run:"
 echo "   source $SHELL_RC"

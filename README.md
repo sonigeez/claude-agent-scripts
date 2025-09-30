@@ -94,6 +94,27 @@ bun scripts/code-review.ts /path/to/repo pr --pr 42
 
 [Full Documentation →](docs/CODE_REVIEW_README.md)
 
+### 5. Release Notes Generator
+Generate user-facing release notes between versions. Marketing-focused and user-friendly.
+
+```bash
+# After global setup
+release-notes . v1.0.0 v2.0.0 --style marketing --audience users
+release-notes /path/to/repo v1.0.0 HEAD --output RELEASE_NOTES.md
+
+# Or directly
+bun scripts/release-notes.ts . v1.0.0 v2.0.0 --style concise
+```
+
+**Features:**
+- User-focused, benefit-oriented content
+- Multiple styles (detailed, concise, marketing)
+- Audience targeting (users, developers, all)
+- Smart categorization (breaking, features, fixes)
+- GitHub release ready
+
+[Full Documentation →](docs/RELEASE_NOTES_README.md)
+
 ## 🎯 Key Features
 
 - ✅ **Any Repository** - Works with any git repo on your system
@@ -110,6 +131,7 @@ bun scripts/code-review.ts /path/to/repo pr --pr 42
 - [Changelog Generator](docs/CHANGELOG_GENERATOR_README.md) - Full documentation
 - [Bug Introduction Finder](docs/FIND_BUG_INTRODUCTION_README.md) - Full documentation
 - [AI Code Review](docs/CODE_REVIEW_README.md) - Full documentation
+- [Release Notes Generator](docs/RELEASE_NOTES_README.md) - Full documentation
 - [Quick Reference](docs/QUICK_REFERENCE.md) - Command cheat sheet
 
 ## 💡 Examples
@@ -130,11 +152,15 @@ find-bug ~/work/api "Memory leak in processor" --good v1.0.0 --bad HEAD
 git add .
 code-review . staged --focus security
 
+# Generate release notes for version
+release-notes ~/work/api v1.0.0 v2.0.0 --style marketing --output RELEASE_NOTES.md
+
 # Use with different repositories
 ai-commit ~/personal/blog --style simple
 changelog ~/work/frontend HEAD~20 HEAD
 find-bug . "Login fails" --test "bun test auth.test.ts" --auto
 code-review ~/work/backend HEAD~5..HEAD --severity critical
+release-notes . v1.0.0 v2.0.0 --style concise
 ```
 
 ## 🛠️ Development

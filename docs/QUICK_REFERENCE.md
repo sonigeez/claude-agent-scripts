@@ -134,6 +134,41 @@ code-review . pr --pr 42 --focus security,bugs
 code-review ~/work/api HEAD~10..HEAD --severity critical
 ```
 
+## 📄 Release Notes Generator
+
+### Basic Usage
+```bash
+release-notes . v1.0.0 v2.0.0                           # Basic release notes
+release-notes /path/to/repo v1.0.0 v2.0.0              # Any repository
+release-notes ~/work/api v1.0.0 HEAD                   # Up to current
+```
+
+### With Options
+```bash
+release-notes . v1.0.0 v2.0.0 --style concise          # Brief format
+release-notes . v1.0.0 v2.0.0 --style marketing        # User-focused
+release-notes . v1.0.0 v2.0.0 --style detailed         # Comprehensive
+release-notes . v1.0.0 v2.0.0 --audience users         # For end users
+release-notes . v1.0.0 v2.0.0 --audience developers    # For developers
+release-notes . v1.0.0 v2.0.0 --output RELEASE_NOTES.md # Save to file
+```
+
+### Common Patterns
+```bash
+# Marketing release announcement
+release-notes . v1.0.0 v2.0.0 --style marketing --audience users
+
+# Technical release for developers
+release-notes . v1.0.0 v2.0.0 --style detailed --audience developers
+
+# GitHub release
+release-notes . v1.0.0 HEAD --style marketing --output notes.md
+gh release create v2.0.0 -F notes.md
+
+# Concise update notes
+release-notes ~/work/api v2.1.0 v2.2.0 --style concise --output RELEASE.md
+```
+
 ## 🎯 Real-World Examples
 
 ### Daily Workflow
@@ -170,7 +205,14 @@ changelog ~/personal/blog HEAD~50 HEAD
 ### Release Preparation
 ```bash
 cd ~/work/api
-changelog . v1.0.0 HEAD --output RELEASE_NOTES.md
+
+# Generate user-facing release notes
+release-notes . v1.0.0 HEAD --style marketing --output RELEASE_NOTES.md
+
+# Generate technical changelog
+changelog . v1.0.0 HEAD --output CHANGELOG.md
+
+# Create GitHub release
 gh release create v2.0.0 -F RELEASE_NOTES.md
 ```
 
@@ -198,12 +240,14 @@ which ai-commit
 which changelog
 which find-bug
 which code-review
+which release-notes
 
 # View help
 ai-commit --help
 changelog --help
 find-bug --help
 code-review --help
+release-notes --help
 
 # Check environment
 echo $CLAUDE_AGENT_SDK_PATH
@@ -256,7 +300,8 @@ done
 - **Changelogs**: ~$0.02-0.05 per generation
 - **Bug Finder**: ~$0.03-0.15 per analysis (depends on commit range)
 - **Code Review**: ~$0.01-0.20 per review (depends on size)
-- Average tokens: 1000-5000 input, 50-800 output
+- **Release Notes**: ~$0.02-0.20 per generation (depends on commits)
+- Average tokens: 1000-8000 input, 50-1000 output
 
 ## 🔗 Full Documentation
 
@@ -265,8 +310,9 @@ done
 - [Changelog Generator](CHANGELOG_GENERATOR_README.md)
 - [Bug Introduction Finder](FIND_BUG_INTRODUCTION_README.md)
 - [AI Code Review](CODE_REVIEW_README.md)
+- [Release Notes Generator](RELEASE_NOTES_README.md)
 - [Main README](../README.md)
 
 ---
 
-**Need help?** Run `ai-commit --help`, `changelog --help`, `find-bug --help`, or `code-review --help`
+**Need help?** Run `ai-commit --help`, `changelog --help`, `find-bug --help`, `code-review --help`, or `release-notes --help`

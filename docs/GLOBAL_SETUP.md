@@ -65,6 +65,18 @@ code-review . pr --pr 42 --severity critical
 git-code-review ~/projects/frontend staged --focus performance
 ```
 
+### Release Notes Generator
+```bash
+# From any directory, any repository
+release-notes . v1.0.0 v2.0.0
+release-notes /path/to/repo v1.0.0 v2.0.0 --style marketing
+release-notes ~/work/api v1.0.0 HEAD --output RELEASE_NOTES.md
+release-notes . v1.0.0 v2.0.0 --audience developers --style detailed
+
+# Full command name also works
+git-release-notes ~/projects/app v1.0.0 HEAD --style concise
+```
+
 ## 🎯 Real-World Usage Examples
 
 ### Generate commit message for current project
@@ -132,12 +144,14 @@ alias git-ai-commit='bun "$CLAUDE_AGENT_SDK_PATH/scripts/generate-commit-message
 alias git-changelog='bun "$CLAUDE_AGENT_SDK_PATH/scripts/generate-changelog.ts"'
 alias git-find-bug='bun "$CLAUDE_AGENT_SDK_PATH/scripts/find-bug-introduction.ts"'
 alias git-code-review='bun "$CLAUDE_AGENT_SDK_PATH/scripts/code-review.ts"'
+alias git-release-notes='bun "$CLAUDE_AGENT_SDK_PATH/scripts/release-notes.ts"'
 
 # Short aliases
 alias ai-commit='git-ai-commit'
 alias changelog='git-changelog'
 alias find-bug='git-find-bug'
 alias code-review='git-code-review'
+alias release-notes='git-release-notes'
 ```
 
 Then reload your shell:
@@ -174,11 +188,18 @@ sudo tee /usr/local/bin/git-code-review << 'EOF'
 bun /Users/bharatsoni/claude-agent-sdk/scripts/code-review.ts "$@"
 EOF
 
+# Create wrapper for release notes
+sudo tee /usr/local/bin/git-release-notes << 'EOF'
+#!/bin/bash
+bun /Users/bharatsoni/claude-agent-sdk/scripts/release-notes.ts "$@"
+EOF
+
 # Make them executable
 sudo chmod +x /usr/local/bin/git-ai-commit
 sudo chmod +x /usr/local/bin/git-changelog
 sudo chmod +x /usr/local/bin/git-find-bug
 sudo chmod +x /usr/local/bin/git-code-review
+sudo chmod +x /usr/local/bin/git-release-notes
 ```
 
 ### Option 3: Symlinks
@@ -191,6 +212,7 @@ sudo ln -s /Users/bharatsoni/claude-agent-sdk/scripts/generate-commit-message.ts
 sudo ln -s /Users/bharatsoni/claude-agent-sdk/scripts/generate-changelog.ts git-changelog
 sudo ln -s /Users/bharatsoni/claude-agent-sdk/scripts/find-bug-introduction.ts git-find-bug
 sudo ln -s /Users/bharatsoni/claude-agent-sdk/scripts/code-review.ts git-code-review
+sudo ln -s /Users/bharatsoni/claude-agent-sdk/scripts/release-notes.ts git-release-notes
 ```
 
 ### Option 4: Git Aliases
