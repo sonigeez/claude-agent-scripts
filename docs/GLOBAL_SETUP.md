@@ -53,12 +53,33 @@ find-bug ~/work/api "Tests failing" --test "bun test" --auto
 git-find-bug ~/projects/backend "API returns null" --good HEAD~20
 ```
 
+### AI Code Review
+```bash
+# From any directory, any repository
+code-review . staged
+code-review /path/to/repo abc123
+code-review ~/work/api HEAD~5..HEAD --focus security
+code-review . pr --pr 42 --severity critical
+
+# Full command name also works
+git-code-review ~/projects/frontend staged --focus performance
+```
+
 ## 🎯 Real-World Usage Examples
 
 ### Generate commit message for current project
 ```bash
 cd ~/work/my-app
 git add .
+ai-commit . --commit
+```
+
+### Review code before committing
+```bash
+cd ~/work/api
+git add .
+code-review . staged --focus security
+# After review passes, commit
 ai-commit . --commit
 ```
 
@@ -79,6 +100,10 @@ ai-commit ~/personal/blog --commit
 # Generate changelogs for multiple projects
 changelog ~/work/api v1.0.0 HEAD
 changelog ~/work/frontend v2.0.0 HEAD
+
+# Review recent changes across projects
+code-review ~/work/api HEAD~5..HEAD --severity critical
+code-review ~/work/frontend staged --focus performance
 ```
 
 ### Debug production issues
@@ -106,11 +131,13 @@ export CLAUDE_AGENT_SDK_PATH="/Users/bharatsoni/claude-agent-sdk"
 alias git-ai-commit='bun "$CLAUDE_AGENT_SDK_PATH/scripts/generate-commit-message.ts"'
 alias git-changelog='bun "$CLAUDE_AGENT_SDK_PATH/scripts/generate-changelog.ts"'
 alias git-find-bug='bun "$CLAUDE_AGENT_SDK_PATH/scripts/find-bug-introduction.ts"'
+alias git-code-review='bun "$CLAUDE_AGENT_SDK_PATH/scripts/code-review.ts"'
 
 # Short aliases
 alias ai-commit='git-ai-commit'
 alias changelog='git-changelog'
 alias find-bug='git-find-bug'
+alias code-review='git-code-review'
 ```
 
 Then reload your shell:
@@ -141,10 +168,17 @@ sudo tee /usr/local/bin/git-find-bug << 'EOF'
 bun /Users/bharatsoni/claude-agent-sdk/scripts/find-bug-introduction.ts "$@"
 EOF
 
+# Create wrapper for code review
+sudo tee /usr/local/bin/git-code-review << 'EOF'
+#!/bin/bash
+bun /Users/bharatsoni/claude-agent-sdk/scripts/code-review.ts "$@"
+EOF
+
 # Make them executable
 sudo chmod +x /usr/local/bin/git-ai-commit
 sudo chmod +x /usr/local/bin/git-changelog
 sudo chmod +x /usr/local/bin/git-find-bug
+sudo chmod +x /usr/local/bin/git-code-review
 ```
 
 ### Option 3: Symlinks
@@ -156,6 +190,7 @@ cd /usr/local/bin
 sudo ln -s /Users/bharatsoni/claude-agent-sdk/scripts/generate-commit-message.ts git-ai-commit
 sudo ln -s /Users/bharatsoni/claude-agent-sdk/scripts/generate-changelog.ts git-changelog
 sudo ln -s /Users/bharatsoni/claude-agent-sdk/scripts/find-bug-introduction.ts git-find-bug
+sudo ln -s /Users/bharatsoni/claude-agent-sdk/scripts/code-review.ts git-code-review
 ```
 
 ### Option 4: Git Aliases

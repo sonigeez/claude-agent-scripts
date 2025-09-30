@@ -20,6 +20,7 @@ echo "🔧 Making scripts executable..."
 chmod +x "$SCRIPT_DIR/generate-changelog.ts"
 chmod +x "$SCRIPT_DIR/generate-commit-message.ts"
 chmod +x "$SCRIPT_DIR/find-bug-introduction.ts"
+chmod +x "$SCRIPT_DIR/code-review.ts"
 echo "✅ Scripts are now executable"
 echo ""
 
@@ -55,10 +56,14 @@ alias git-ai-commit='bun \"\$CLAUDE_AGENT_SDK_PATH/scripts/generate-commit-messa
 # Find when bug was introduced
 alias git-find-bug='bun \"\$CLAUDE_AGENT_SDK_PATH/scripts/find-bug-introduction.ts\"'
 
+# AI-powered code review
+alias git-code-review='bun \"\$CLAUDE_AGENT_SDK_PATH/scripts/code-review.ts\"'
+
 # Quick aliases
 alias changelog='git-changelog'
 alias ai-commit='git-ai-commit'
 alias find-bug='git-find-bug'
+alias code-review='git-code-review'
 "
 
 # Check if aliases already exist
@@ -91,11 +96,13 @@ echo ""
 echo "  📝 git-ai-commit <repo>          - Generate commit message"
 echo "  📋 git-changelog <repo> <from> <to> - Generate changelog"
 echo "  🔍 git-find-bug <repo> <bug-desc> - Find bug introduction"
+echo "  🔎 git-code-review <repo> <target> - AI code review"
 echo ""
 echo "Short aliases:"
 echo "  ai-commit    = git-ai-commit"
 echo "  changelog    = git-changelog"
 echo "  find-bug     = git-find-bug"
+echo "  code-review  = git-code-review"
 echo ""
 echo "Examples:"
 echo "  ai-commit . --commit"
@@ -104,6 +111,8 @@ echo "  changelog . HEAD~10 HEAD"
 echo "  changelog ~/work/app v1.0.0 v2.0.0 --output CHANGELOG.md"
 echo "  find-bug . \"Login fails\" --good v1.0.0"
 echo "  find-bug ~/work/api \"Memory leak\" --test \"bun test\" --auto"
+echo "  code-review . staged --focus security"
+echo "  code-review ~/work/app HEAD~5..HEAD --severity critical"
 echo ""
 echo "🔄 To use the commands now, run:"
 echo "   source $SHELL_RC"

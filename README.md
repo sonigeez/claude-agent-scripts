@@ -73,6 +73,27 @@ bun scripts/find-bug-introduction.ts /path/to/repo "Memory leak in processor" --
 
 [Full Documentation →](docs/FIND_BUG_INTRODUCTION_README.md)
 
+### 4. AI Code Review
+Professional code reviews for commits, staged changes, PRs, and commit ranges.
+
+```bash
+# After global setup
+code-review . staged --focus security,performance
+code-review /path/to/repo abc123
+
+# Or directly
+bun scripts/code-review.ts . staged
+bun scripts/code-review.ts /path/to/repo pr --pr 42
+```
+
+**Features:**
+- Reviews security, bugs, performance, code quality
+- Severity filtering (critical, major, minor)
+- Pull request support (via gh CLI)
+- Focus areas for targeted reviews
+
+[Full Documentation →](docs/CODE_REVIEW_README.md)
+
 ## 🎯 Key Features
 
 - ✅ **Any Repository** - Works with any git repo on your system
@@ -88,6 +109,7 @@ bun scripts/find-bug-introduction.ts /path/to/repo "Memory leak in processor" --
 - [Commit Message Generator](docs/COMMIT_MESSAGE_README.md) - Full documentation
 - [Changelog Generator](docs/CHANGELOG_GENERATOR_README.md) - Full documentation
 - [Bug Introduction Finder](docs/FIND_BUG_INTRODUCTION_README.md) - Full documentation
+- [AI Code Review](docs/CODE_REVIEW_README.md) - Full documentation
 - [Quick Reference](docs/QUICK_REFERENCE.md) - Command cheat sheet
 
 ## 💡 Examples
@@ -104,10 +126,15 @@ changelog ~/work/api v1.0.0 HEAD --output CHANGELOG.md
 # Find when a bug was introduced
 find-bug ~/work/api "Memory leak in processor" --good v1.0.0 --bad HEAD
 
+# Review code before committing
+git add .
+code-review . staged --focus security
+
 # Use with different repositories
 ai-commit ~/personal/blog --style simple
 changelog ~/work/frontend HEAD~20 HEAD
 find-bug . "Login fails" --test "bun test auth.test.ts" --auto
+code-review ~/work/backend HEAD~5..HEAD --severity critical
 ```
 
 ## 🛠️ Development

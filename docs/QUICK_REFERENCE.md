@@ -98,6 +98,42 @@ find-bug . "Login fails" --test "bun test auth.test.ts" --auto
 find-bug ~/work/api "Memory leak" --good abc123 --bad def456
 ```
 
+## 🔎 AI Code Review
+
+### Basic Usage
+```bash
+code-review . staged                                    # Review staged changes
+code-review /path/to/repo abc123                        # Review specific commit
+code-review ~/work/api HEAD~5..HEAD                     # Review commit range
+```
+
+### With Options
+```bash
+code-review . staged --focus security                   # Focus on security
+code-review . staged --focus security,performance       # Multiple focus areas
+code-review . HEAD~10..HEAD --severity critical         # Only critical issues
+code-review . pr --pr 42                                # Review pull request
+```
+
+### Common Patterns
+```bash
+# Pre-commit review
+git add .
+code-review . staged
+
+# Security review
+code-review . staged --focus security
+
+# Review recent changes
+code-review . HEAD~5..HEAD
+
+# PR review with focus
+code-review . pr --pr 42 --focus security,bugs
+
+# Critical issues only
+code-review ~/work/api HEAD~10..HEAD --severity critical
+```
+
 ## 🎯 Real-World Examples
 
 ### Daily Workflow
@@ -105,6 +141,11 @@ find-bug ~/work/api "Memory leak" --good abc123 --bad def456
 # Work on feature
 cd ~/work/api
 git add .
+
+# Review changes before committing
+code-review . staged --focus security
+
+# Commit after review passes
 ai-commit . --style conventional --commit
 
 # Generate changelog for release
@@ -139,6 +180,9 @@ gh release create v2.0.0 -F RELEASE_NOTES.md
 cd ~/work/api
 find-bug . "Login returns 401" --good HEAD~10
 
+# Review the problematic commit
+code-review . abc123
+
 # Production bug investigation
 find-bug ~/work/app "Memory leak on /api/users" --good production --bad main
 
@@ -153,11 +197,13 @@ find-bug . "Tests failing" --test "bun test user.test.ts" --auto --good v1.0.0
 which ai-commit
 which changelog
 which find-bug
+which code-review
 
 # View help
 ai-commit --help
 changelog --help
 find-bug --help
+code-review --help
 
 # Check environment
 echo $CLAUDE_AGENT_SDK_PATH
@@ -209,7 +255,8 @@ done
 - **Commit Messages**: ~$0.01-0.03 per generation
 - **Changelogs**: ~$0.02-0.05 per generation
 - **Bug Finder**: ~$0.03-0.15 per analysis (depends on commit range)
-- Average tokens: 1000-3000 input, 50-200 output
+- **Code Review**: ~$0.01-0.20 per review (depends on size)
+- Average tokens: 1000-5000 input, 50-800 output
 
 ## 🔗 Full Documentation
 
@@ -217,8 +264,9 @@ done
 - [Commit Message Generator](COMMIT_MESSAGE_README.md)
 - [Changelog Generator](CHANGELOG_GENERATOR_README.md)
 - [Bug Introduction Finder](FIND_BUG_INTRODUCTION_README.md)
+- [AI Code Review](CODE_REVIEW_README.md)
 - [Main README](../README.md)
 
 ---
 
-**Need help?** Run `ai-commit --help`, `changelog --help`, or `find-bug --help`
+**Need help?** Run `ai-commit --help`, `changelog --help`, `find-bug --help`, or `code-review --help`
